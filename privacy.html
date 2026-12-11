@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta charset="UTF-8">
@@ -174,15 +174,15 @@
         <span class="brand-title">MediOnTime</span>
       </div>
       <div class="lang-switcher">
-        <button id="btnKo" class="lang-btn active" onclick="setLanguage('ko')">한국어</button>
-        <button id="btnEn" class="lang-btn" onclick="setLanguage('en')">English</button>
+        <button id="btnEn" class="lang-btn active" onclick="setLanguage('en')">English</button>
+        <button id="btnKo" class="lang-btn" onclick="setLanguage('ko')">한국어</button>
       </div>
     </div>
 
     <!-- ============================================================== -->
     <!-- KOREAN SECTION                                                 -->
     <!-- ============================================================== -->
-    <div id="sectionKo" class="lang-section active">
+    <div id="sectionKo" class="lang-section">
       <h1>MediOnTime 개인정보처리방침</h1>
       <div class="date-badge">최종 수정일: 2026년 8월 30일</div>
 
@@ -221,14 +221,14 @@
       <h2>7. 문의처</h2>
       <p>서비스 및 개인정보 처리에 관한 문의사항이나 의견이 있으신 경우 아래 공식 웹사이트를 통해 문의해 주시기 바랍니다.</p>
       <ul>
-        <li>서비스 홈페이지: <a href="https://mediontime.github.io">https://mediontime.github.io</a></li>
+        <li>서비스 홈페이지: <a href="https://labstarlit.github.io/mediontimestaging">https://labstarlit.github.io/mediontimestaging</a></li>
       </ul>
     </div>
 
     <!-- ============================================================== -->
     <!-- ENGLISH SECTION                                                -->
     <!-- ============================================================== -->
-    <div id="sectionEn" class="lang-section">
+    <div id="sectionEn" class="lang-section active">
       <h1>MediOnTime Privacy Policy</h1>
       <div class="date-badge">Last Updated: August 30, 2026</div>
 
@@ -267,13 +267,13 @@
       <h2>7. Contact Information</h2>
       <p>If you have any questions or inquiries regarding this Privacy Policy, please contact us via our official service page:</p>
       <ul>
-        <li>Website: <a href="https://mediontime.github.io">https://mediontime.github.io</a></li>
+        <li>Website: <a href="https://labstarlit.github.io/mediontimestaging">https://labstarlit.github.io/mediontimestaging</a></li>
       </ul>
     </div>
 
     <div class="footer">
       <div>&copy; 2026 MediOnTime. All rights reserved.</div>
-      <div><a href="https://mediontime.github.io">MediOnTime Service</a></div>
+      <div><a href="https://labstarlit.github.io/mediontimestaging">MediOnTime Service</a></div>
     </div>
   </div>
 
@@ -299,9 +299,11 @@
       }
     }
 
-    // Auto-detect browser language
-    const userLang = navigator.language || navigator.userLanguage || 'ko';
-    if (!userLang.startsWith('ko')) {
+    // Auto-detect browser language (Korean if ko*, otherwise English)
+    const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (userLang.startsWith('ko')) {
+      setLanguage('ko');
+    } else {
       setLanguage('en');
     }
   </script>
